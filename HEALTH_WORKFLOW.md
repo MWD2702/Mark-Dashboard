@@ -5,11 +5,11 @@ This file records the default maintenance workflow for Mark's live Health & Perf
 ## Source of truth
 - Live health dashboard: `health/index.html` in the `MWD2702/Mark-Dashboard` repository.
 - The GitHub Pages dashboard / Home Screen shortcut is the user-facing version.
-- The `Training Progress & Tracking` chat is the primary longitudinal input stream for day-to-day health and training data.
+- The `Training Progress & Tracking` chat and all successor chats (including Training Progress v2/v3 or a replacement following an interrupted chat) are the primary longitudinal input stream for day-to-day health and training data.
 - The `Health Dashboard` chat is primarily for dashboard design, functionality, layout, targets, charts and higher-level review.
 
 ## Default instruction
-Whenever Mark provides a new health or training metric in the `Training Progress & Tracking` chat that is relevant to the live dashboard, treat it as an instruction to update the live Health Dashboard automatically unless Mark says otherwise.
+Whenever Mark provides a new health or training metric in the `Training Progress & Tracking` chat or any successor training tracker chat that is relevant to the live dashboard, treat it as an instruction to update the live Health Dashboard in the same response unless Mark says otherwise.
 
 Examples include:
 - Blood pressure and pulse readings (including uploaded BP exports)
@@ -22,13 +22,13 @@ Examples include:
 - Other health or fitness metrics already represented on the dashboard
 
 ## Update workflow
-1. Read the current `health/index.html` before editing.
-2. Update the live dashboard with the new metric while preserving historical data and longitudinal trends.
+1. Read this workflow and the current `health/index.html` before editing. For an interrupted or replacement chat, recover available prior context and reconcile against the current dashboard; use the existing dashboard as the historical baseline, not a blank tracker.
+2. Update the live dashboard with the new metric while preserving historical data and longitudinal trends. Check date, session and metric before appending or correcting; never duplicate an already-recorded session. Retain individual activity parts and separate WHOOP statistics without adding strain values; classify a warm-up/cardio component and immediately following strength as one combined structured gym session when reported as one workout.
 3. Preserve existing dashboard layout, navigation and functionality unless Mark explicitly requests a design change.
 4. Do not overwrite or drop prior metrics unintentionally.
-5. Verify the requested data is present in the repository after the write.
+5. Verify the requested data is present in the repository after the write, alongside the updated counts where relevant. If the write or verification fails, state that clearly rather than reporting completion.
 6. Tell Mark that the live dashboard has been updated. He should not need to repeat the same data in the Health Dashboard chat.
-7. Image-only workout screenshots in the Training Progress & Tracking chat must be transcribed into the live dashboard during that same update turn (date, exercise, load, reps, sets and relevant WHOOP totals). Do not rely on being able to recover the screenshot details from a different chat later.
+7. Image-only workout screenshots in the Training Progress & Tracking chat or its successor chats must be transcribed into the live dashboard during that same update turn (date, exercise, load, reps, sets and relevant WHOOP totals). Do not rely on being able to recover the screenshot details from a different chat later.
 8. `MWD2702/Mark-Dashboard` is the canonical repository. Do not update the older `MWD2702/Health-Dashboard` repository.
 
 ## Chat workflow
